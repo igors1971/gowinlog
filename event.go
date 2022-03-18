@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package winlog
@@ -222,7 +223,7 @@ func FormatMessage(eventPublisherHandle PublisherHandle, eventHandle EventHandle
 func GetLastError() error {
 	errStr := C.GetLastErrorString()
 	err := errors.New(C.GoString(errStr))
-	C.LocalFree(C.HLOCAL(errStr))
+	C.LocalFree(C.HLOCAL(unsafe.Pointer(errStr)))
 	return err
 }
 
